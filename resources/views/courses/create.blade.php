@@ -17,10 +17,10 @@
                     <label for="title" class="block text-sm font-medium text-gray-700 mb-2">
                         Course Title <span class="text-red-500">*</span>
                     </label>
-                    <input 
-                        type="text" 
-                        name="title" 
-                        id="title" 
+                    <input
+                        type="text"
+                        name="title"
+                        id="title"
                         required
                         class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         value="{{ old('title') }}"
@@ -31,8 +31,8 @@
                     <label for="level" class="block text-sm font-medium text-gray-700 mb-2">
                         Level
                     </label>
-                    <select 
-                        name="level" 
+                    <select
+                        name="level"
                         id="level"
                         class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     >
@@ -49,9 +49,9 @@
                     <label for="category" class="block text-sm font-medium text-gray-700 mb-2">
                         Category
                     </label>
-                    <input 
-                        type="text" 
-                        name="category" 
+                    <input
+                        type="text"
+                        name="category"
                         id="category"
                         class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         value="{{ old('category') }}"
@@ -62,10 +62,10 @@
                     <label for="price" class="block text-sm font-medium text-gray-700 mb-2">
                         Course Price <span class="text-red-500">*</span>
                     </label>
-                    <input 
-                        type="number" 
-                        name="price" 
-                        id="price" 
+                    <input
+                        type="number"
+                        name="price"
+                        id="price"
                         step="0.01"
                         min="0"
                         required
@@ -80,9 +80,9 @@
                 <label for="summary" class="block text-sm font-medium text-gray-700 mb-2">
                     Course Summary
                 </label>
-                <textarea 
-                    name="summary" 
-                    id="summary" 
+                <textarea
+                    name="summary"
+                    id="summary"
                     rows="4"
                     class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 >{{ old('summary') }}</textarea>
@@ -92,10 +92,10 @@
                 <label for="feature_video" class="block text-sm font-medium text-gray-700 mb-2">
                     Feature Video
                 </label>
-                <input 
-                    type="file" 
-                    name="feature_video" 
-                    id="feature_video" 
+                <input
+                    type="file"
+                    name="feature_video"
+                    id="feature_video"
                     accept="video/mp4,video/mov,video/avi"
                     class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 >
@@ -109,10 +109,10 @@
                 <label for="feature_image" class="block text-sm font-medium text-gray-700 mb-2">
                     Feature Image
                 </label>
-                <input 
-                    type="file" 
-                    name="feature_image" 
-                    id="feature_image" 
+                <input
+                    type="file"
+                    name="feature_image"
+                    id="feature_image"
                     accept="image/jpeg,image/png,image/gif,image/webp"
                     class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 >
@@ -126,7 +126,7 @@
         <div id="modulesContainer" class="bg-white shadow-sm rounded-lg p-6">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="text-xl font-semibold text-gray-900">Modules</h2>
-                <button 
+                <button
                     type="button"
                     id="addModuleBtn"
                     class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
@@ -141,14 +141,14 @@
         </div>
 
         <div class="flex justify-end space-x-3 mt-6">
-            <button 
+            <button
                 type="button"
                 id="cancelBtn"
                 class="px-6 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
             >
                 Cancel
             </button>
-            <button 
+            <button
                 type="submit"
                 class="px-6 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
             >
@@ -165,17 +165,17 @@ let moduleCounter = 0;
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize with one module
     addModule();
-    
+
     // Add module button
     document.getElementById('addModuleBtn').addEventListener('click', function() {
         addModule();
     });
-    
+
     // Cancel button
     document.getElementById('cancelBtn').addEventListener('click', function() {
         window.history.back();
     });
-    
+
     // Video preview
     document.getElementById('feature_video').addEventListener('change', function(event) {
         const file = event.target.files[0];
@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', function() {
             videoPreview.classList.remove('hidden');
         }
     });
-    
+
     // Image preview
     document.getElementById('feature_image').addEventListener('change', function(event) {
         const file = event.target.files[0];
@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function addModule() {
     const modulesList = document.getElementById('modulesList');
     const moduleIndex = moduleCounter++;
-    
+
     const moduleHtml = `
         <div class="module-item border border-gray-200 rounded-lg p-4 bg-gray-50" data-module-index="${moduleIndex}">
             <div class="flex items-start justify-between mb-4">
@@ -210,8 +210,8 @@ function addModule() {
                     <label for="module_${moduleIndex}_title" class="block text-sm font-medium text-gray-700 mb-2">
                         Module Title <span class="text-red-500">*</span>
                     </label>
-                    <input 
-                        type="text" 
+                    <input
+                        type="text"
                         name="modules[${moduleIndex}][title]"
                         id="module_${moduleIndex}_title"
                         required
@@ -219,7 +219,7 @@ function addModule() {
                         placeholder="Enter module title"
                     >
                 </div>
-                <button 
+                <button
                     type="button"
                     class="ml-4 px-3 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 remove-module-btn"
                 >
@@ -230,7 +230,7 @@ function addModule() {
             <div>
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-lg font-medium text-gray-900">Contents</h3>
-                    <button 
+                    <button
                         type="button"
                         class="px-3 py-1.5 bg-green-600 text-white rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 text-sm add-content-btn"
                     >
@@ -244,17 +244,17 @@ function addModule() {
             </div>
         </div>
     `;
-    
+
     const moduleDiv = document.createElement('div');
     moduleDiv.innerHTML = moduleHtml.trim();
     const moduleElement = moduleDiv.firstChild;
     modulesList.appendChild(moduleElement);
-    
+
     // Add remove module button listener
     moduleElement.querySelector('.remove-module-btn').addEventListener('click', function() {
         moduleElement.remove();
     });
-    
+
     // Add content button listener
     moduleElement.querySelector('.add-content-btn').addEventListener('click', function() {
         addContent(moduleIndex, moduleElement.querySelector('.contents-list'));
@@ -263,7 +263,7 @@ function addModule() {
 
 function addContent(moduleIndex, contentsContainer) {
     const contentIndex = contentsContainer.children.length;
-    
+
     const contentHtml = `
         <div class="bg-white border border-gray-200 rounded-md p-3 content-item" data-content-index="${contentIndex}">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -271,7 +271,7 @@ function addContent(moduleIndex, contentsContainer) {
                     <label class="block text-sm font-medium text-gray-700 mb-1">
                         Content Type <span class="text-red-500">*</span>
                     </label>
-                    <select 
+                    <select
                         name="modules[${moduleIndex}][contents][${contentIndex}][type]"
                         required
                         class="content-type w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
@@ -286,8 +286,8 @@ function addContent(moduleIndex, contentsContainer) {
                     <label class="block text-sm font-medium text-gray-700 mb-1">
                         Title
                     </label>
-                    <input 
-                        type="text" 
+                    <input
+                        type="text"
                         name="modules[${moduleIndex}][contents][${contentIndex}][title]"
                         class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         placeholder="Enter content title"
@@ -299,7 +299,7 @@ function addContent(moduleIndex, contentsContainer) {
                 <label class="block text-sm font-medium text-gray-700 mb-1">
                     Content
                 </label>
-                <textarea 
+                <textarea
                     name="modules[${moduleIndex}][contents][${contentIndex}][content]"
                     rows="3"
                     class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
@@ -310,8 +310,8 @@ function addContent(moduleIndex, contentsContainer) {
                 <label class="block text-sm font-medium text-gray-700 mb-1">
                     File
                 </label>
-                <input 
-                    type="file" 
+                <input
+                    type="file"
                     name="modules[${moduleIndex}][contents][${contentIndex}][file]"
                     class="file-input w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 >
@@ -321,8 +321,8 @@ function addContent(moduleIndex, contentsContainer) {
                 <label class="block text-sm font-medium text-gray-700 mb-1">
                     URL
                 </label>
-                <input 
-                    type="url" 
+                <input
+                    type="url"
                     name="modules[${moduleIndex}][contents][${contentIndex}][url]"
                     placeholder="https://example.com"
                     class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
@@ -330,7 +330,7 @@ function addContent(moduleIndex, contentsContainer) {
             </div>
 
             <div class="mt-3 flex justify-end">
-                <button 
+                <button
                     type="button"
                     class="px-3 py-1 bg-red-600 text-white rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 text-sm remove-content-btn"
                 >
@@ -339,26 +339,26 @@ function addContent(moduleIndex, contentsContainer) {
             </div>
         </div>
     `;
-    
+
     const contentDiv = document.createElement('div');
     contentDiv.innerHTML = contentHtml.trim();
     const contentElement = contentDiv.firstChild;
     contentsContainer.appendChild(contentElement);
-    
+
     // Add remove content button listener
     contentElement.querySelector('.remove-content-btn').addEventListener('click', function() {
         contentElement.remove();
     });
-    
+
     // Add content type change listener
     const contentTypeSelect = contentElement.querySelector('.content-type');
     contentTypeSelect.addEventListener('change', function() {
         updateContentFields(contentElement, this.value);
     });
-    
+
     // Set accept attribute for file input
     setFileAccept(contentElement);
-    
+
     updateContentFields(contentElement, contentTypeSelect.value);
 }
 
@@ -366,12 +366,12 @@ function updateContentFields(contentElement, type) {
     const textContent = contentElement.querySelector('.text-content');
     const fileContent = contentElement.querySelector('.file-content');
     const urlContent = contentElement.querySelector('.url-content');
-    
+
     // Hide all fields
     textContent.classList.add('hidden');
     fileContent.classList.add('hidden');
     urlContent.classList.add('hidden');
-    
+
     // Show relevant fields based on type
     if (type === 'text') {
         textContent.classList.remove('hidden');
@@ -385,7 +385,7 @@ function updateContentFields(contentElement, type) {
 function setFileAccept(contentElement) {
     const typeSelect = contentElement.querySelector('.content-type');
     const fileInput = contentElement.querySelector('.file-input');
-    
+
     if (fileInput) {
         typeSelect.addEventListener('change', function() {
             const type = this.value;
