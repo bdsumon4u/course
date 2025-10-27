@@ -11,6 +11,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
+
 readonly final class CourseService
 {
     public function create(array $data): Course
@@ -89,6 +90,56 @@ readonly final class CourseService
                 'url' => $contentData['url'] ?? null,
                 'order' => $index,
             ]);
+        }
+    }
+
+    public function update(Course $course, array $data): Course
+    {
+        DB::beginTransaction();
+
+        try {
+            // Handle feature video and image uploads
+            if (isset($data['feature_video']) && $data['feature_video'] instanceof UploadedFile) {
+                // Delete old video if exists
+                if ($course->feature_video_path) {
+                    Storage::disk('public')->delete($course->feature_video_path);
+                }
+                $data['feature_video_path'] = $this->storeFile($data['feature_video'], 'courses/videos');
+            }
+
+            if (isset($data['feature_image']) && $data['feature_image'] instanceof UploadedFile) {
+                // Delete old image if exists
+                if ($course->feature_image_path) {
+                    Storage::disk('public')->delete($course->feature_image_path);
+                }
+                $data['feature_image_path'] = $this->storeFile($data['feature_image'], 'courses/images');
+            }
+
+            // Update course
+            $course->update([
+                'title' => $data['title'],
+                'summary' => $data['summary'] ?? null,
+                'level' => $data['level'] ?? null,
+                'category' => $data['category'] ?? null,
+                'price' => $data['price'],
+                'feature_video_path' => $data['feature_video_path'] ?? $course->feature_video_path,
+                'feature_image_path' => $data['feature_image_path'] ?? $course->feature_image_path,
+            ]);
+
+            // Delete existing modules and contents
+            $course->modules()->delete();
+
+            // Create modules
+            if (isset($data['modules'])) {
+                $this->createModules($course, $data['modules']);
+            }
+
+            DB::commit();
+
+            return $course;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw $e;
         }
     }
 

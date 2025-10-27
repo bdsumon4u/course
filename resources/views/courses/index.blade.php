@@ -86,16 +86,21 @@
                         </div>
 
                         <div class="course-info">
-                            <div style="display: flex; align-items: center;">
-                                @if ($course->modules->isNotEmpty())
-                                    <span class="course-info-item">
-                                        {{ $course->modules->count() }} Module(s)
-                                    </span>
-                                @endif
-                                @if ($course->category)
-                                    <span class="course-info-separator">•</span>
-                                    <span class="course-info-category">{{ $course->category }}</span>
-                                @endif
+                            <div style="display: flex; align-items: center; justify-content: space-between;">
+                                <div style="display: flex; align-items: center;">
+                                    @if ($course->modules->isNotEmpty())
+                                        <span class="course-info-item">
+                                            {{ $course->modules->count() }} Module(s)
+                                        </span>
+                                    @endif
+                                    @if ($course->category)
+                                        <span class="course-info-separator">•</span>
+                                        <span class="course-info-category">{{ $course->category }}</span>
+                                    @endif
+                                </div>
+                                <a href="{{ route('courses.edit', $course) }}" class="btn btn-primary btn-sm" style="margin-top: 0;">
+                                    Edit
+                                </a>
                             </div>
                         </div>
                     </div>

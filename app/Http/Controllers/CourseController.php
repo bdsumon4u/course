@@ -33,4 +33,19 @@ final class CourseController extends Controller
         return redirect()->route('courses.index')
             ->with('success', 'Course created successfully!');
     }
+
+    public function edit(Course $course): View
+    {
+        $course->load(['modules.contents']);
+        
+        return view('courses.edit', compact('course'));
+    }
+
+    public function update(StoreCourseRequest $request, CourseService $service, Course $course): RedirectResponse
+    {
+        $service->update($course, $request->validated());
+
+        return redirect()->route('courses.index')
+            ->with('success', 'Course updated successfully!');
+    }
 }
