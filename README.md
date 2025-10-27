@@ -1,60 +1,160 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Course Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A comprehensive course management web application built with Laravel 12, featuring unlimited modules and contents per course with full CRUD functionality.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Course Management
+- Create, view, edit, and manage courses
+- Course fields: Title, Level, Category, Price, Summary
+- Upload feature video (MP4, MOV, AVI format, max 100MB)
+- Upload feature image (JPG, PNG, GIF, WEBP format, max 10MB)
+- Display pricing with free course support ($0 = free enrollment)
+- Course listing page with card-based layout
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Module System
+- Unlimited modules per course
+- Each module has a title
+- Collapsible/expandable module sections
+- Drag and organize modules
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Content System
+- Unlimited contents per module
+- Support for multiple content types:
+  - **Text**: Rich text content
+  - **Image**: Image file uploads
+  - **Video**: Video file uploads  
+  - **Link**: External URLs
+- Collapsible/expandable content sections
+- Content-specific fields based on type
+- Dynamic form fields that appear based on content type
 
-## Learning Laravel
+### Technical Features
+- **Backend**: Laravel 12+ with PHP 8.4+
+- **Frontend**: Plain CSS (no framework dependencies)
+- **JavaScript**: Vanilla JavaScript (no jQuery or Alpine.js)
+- **Database**: SQLite with proper relationships and cascading deletes
+- **Validation**: Client-side and server-side validation
+- **Security**: CSRF protection, input sanitization, file upload validation
+- **File Storage**: Organized file storage with automatic cleanup
+- **Performance**: Optimized with eager loading to prevent N+1 queries
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Screenshots
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Course List Page
+![Course List](public/screenshots/course-list.png)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Module Builder Interface
+![Module Builder](public/screenshots/module-builder.png)
 
-## Laravel Sponsors
+## Installation
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   composer install
+   npm install
+   ```
+3. Set up environment:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+4. Configure database in `.env`
+5. Run migrations:
+   ```bash
+   php artisan migrate
+   ```
+6. Link storage:
+   ```bash
+   php artisan storage:link
+   ```
+7. Build assets:
+   ```bash
+   npm run build
+   ```
 
-### Premium Partners
+## Usage
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Creating a Course
+1. Navigate to `/courses` or click "Create New Course"
+2. Fill in course details (Title, Level, Category, Price, Summary)
+3. Optional: Upload feature video and/or image
+4. Add modules by clicking "Add Module +"
+5. For each module, add contents by clicking "Add Content +"
+6. Select content type (Text, Image, Video, Link)
+7. Fill in appropriate fields based on content type
+8. Click "Save Course" to store everything
 
-## Contributing
+### Editing a Course
+1. Navigate to the courses list at `/courses`
+2. Click "Edit" on any course card
+3. Modify course details, modules, or contents
+4. Use collapse buttons to minimize sections while working
+5. Click "Update Course" to save changes
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Collapsible Sections
+- **Modules**: Click the module toggle button to collapse/expand module contents
+- **Contents**: Click the content toggle button to collapse/expand individual content fields
+- All sections start expanded by default
+- Arrow icons rotate when toggling
 
-## Code of Conduct
+## Architecture
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Models
+- `Course`: Main course entity
+- `Module`: Belongs to Course, has many Contents
+- `Content`: Belongs to Module
 
-## Security Vulnerabilities
+### Database Structure
+```
+courses
+├── id
+├── title
+├── summary
+├── level (beginner|intermediate|advanced)
+├── category
+├── price
+├── feature_video_path
+├── feature_image_path
+└── timestamps
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+modules
+├── id
+├── course_id (foreign key)
+├── title
+├── order
+└── timestamps
+
+contents
+├── id
+├── module_id (foreign key)
+├── type (text|image|video|link)
+├── title
+├── content
+├── file_path
+├── url
+├── order
+└── timestamps
+```
+
+### File Organization
+- Backend validation: `app/Http/Requests/StoreCourseRequest.php`
+- Business logic: `app/Services/CourseService.php`
+- Controllers: `app/Http/Controllers/CourseController.php`
+- Views: `resources/views/courses/`
+- Styles: `resources/css/app.css` (plain CSS)
+- JavaScript: Vanilla JS in Blade templates
+
+## Development Guidelines
+
+- **PSR-12** code formatting
+- **declare(strict_types=1)** in all PHP files
+- **Final classes** for models, controllers, and services
+- **Readonly services** for business logic
+- **Form Request** classes for validation
+- **Database transactions** for data integrity
+- **Eager loading** to prevent N+1 queries
 
 ## License
 
