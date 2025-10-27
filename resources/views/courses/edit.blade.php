@@ -308,8 +308,8 @@ function addModule() {
     });
 }
 
-function addContent(moduleIndex, contentsContainer) {
-    const contentIndex = contentsContainer.children.length;
+function addContent(moduleIndex, contentsContainer, specificContentIndex = null) {
+    const contentIndex = specificContentIndex !== null ? specificContentIndex : contentsContainer.children.length;
 
     const contentHtml = `
         <div class="content-item" data-content-index="${contentIndex}">
@@ -402,36 +402,100 @@ function addContent(moduleIndex, contentsContainer) {
 }
 
 function addContentWithData(moduleIndex, contentIndex, contentData, contentsContainer) {
-    const content = addContent(moduleIndex, contentsContainer);
+    const title = escapeHtml(contentData.title || '');
+    const content = escapeHtml(contentData.content || '');
+    const url = escapeHtml(contentData.url || '');
     
-    // Set the content type
-    const contentTypeSelect = content.querySelector('.content-type');
-    contentTypeSelect.value = contentData.type;
-    updateContentFields(content, contentData.type);
+    const contentHtml = `
+        <div class="content-item" data-content-index="${contentIndex}">
+            <div class="form-grid form-grid-2">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">
+                        Content Type <span class="text-red">*</span>
+                    </label>
+                    <select
+                        name="modules[${moduleIndex}][contents][${contentIndex}][type]"
+                        required
+                        class="content-type form-select"
+                    >
+                        <option value="text" ${contentData.type === 'text' ? 'selected' : ''}>Text</option>
+                        <option value="image" ${contentData.type === 'image' ? 'selected' : ''}>Image</option>
+                        <option value="video" ${contentData.type === 'video' ? 'selected' : ''}>Video</option>
+                        <option value="link" ${contentData.type === 'link' ? 'selected' : ''}>Link</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">Title</label>
+                    <input
+                        type="text"
+                        name="modules[${moduleIndex}][contents][${contentIndex}][title]"
+                        class="form-input"
+                        placeholder="Enter content title"
+                        value="${title}"
+                    >
+                </div>
+            </div>
+
+            <div class="text-content content-fields" style="display: ${contentData.type === 'text' ? 'block' : 'none'};">
+                <label class="form-label">Content</label>
+                <textarea
+                    name="modules[${moduleIndex}][contents][${contentIndex}][content]"
+                    rows="3"
+                    class="form-textarea"
+                >${content}</textarea>
+            </div>
+
+            <div class="file-content content-fields" style="display: ${(contentData.type === 'image' || contentData.type === 'video') ? 'block' : 'none'};">
+                <label class="form-label">File</label>
+                <input
+                    type="file"
+                    name="modules[${moduleIndex}][contents][${contentIndex}][file]"
+                    class="file-input form-input"
+                >
+            </div>
+
+            <div class="url-content content-fields" style="display: ${contentData.type === 'link' ? 'block' : 'none'};">
+                <label class="form-label">URL</label>
+                <input
+                    type="url"
+                    name="modules[${moduleIndex}][contents][${contentIndex}][url]"
+                    placeholder="https://example.com"
+                    class="form-input"
+                    value="${url}"
+                >
+            </div>
+
+            <div style="margin-top: 0.75rem; display: flex; justify-content: flex-end;">
+                <button
+                    type="button"
+                    class="btn btn-danger btn-sm remove-content-btn"
+                >
+                    Remove Content
+                </button>
+            </div>
+        </div>
+    `;
     
-    // Set title if exists
-    const titleInput = content.querySelector('input[name*="[title]"]');
-    if (titleInput && contentData.title) {
-        titleInput.value = contentData.title;
-    }
+    const contentDiv = document.createElement('div');
+    contentDiv.innerHTML = contentHtml.trim();
+    const contentElement = contentDiv.firstChild;
+    contentsContainer.appendChild(contentElement);
     
-    // Set text content if exists
-    if (contentData.content) {
-        const textContent = content.querySelector('textarea[name*="[content]"]');
-        if (textContent) {
-            textContent.value = contentData.content;
-        }
-    }
+    // Add remove content button listener
+    contentElement.querySelector('.remove-content-btn').addEventListener('click', function() {
+        contentElement.remove();
+    });
     
-    // Set URL if exists
-    if (contentData.url) {
-        const urlInput = content.querySelector('input[name*="[url]"]');
-        if (urlInput) {
-            urlInput.value = contentData.url;
-        }
-    }
+    // Add content type change listener
+    const contentTypeSelect = contentElement.querySelector('.content-type');
+    contentTypeSelect.addEventListener('change', function() {
+        updateContentFields(contentElement, this.value);
+    });
     
-    return content;
+    // Set accept attribute for file input
+    setFileAccept(contentElement);
+    
+    return contentElement;
 }
 
 function updateContentFields(contentElement, type) {
