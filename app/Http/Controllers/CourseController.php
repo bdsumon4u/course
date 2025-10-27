@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreCourseRequest;
+use App\Http\Requests\UpdateCourseRequest;
 use App\Models\Course;
 use App\Services\CourseService;
 use Illuminate\Http\RedirectResponse;
@@ -41,7 +42,7 @@ final class CourseController extends Controller
         return view('courses.edit', compact('course'));
     }
 
-    public function update(StoreCourseRequest $request, CourseService $service, Course $course): RedirectResponse
+    public function update(UpdateCourseRequest $request, CourseService $service, Course $course): RedirectResponse
     {
         $service->update($course, $request->validated());
 
