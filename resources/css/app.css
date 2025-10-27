@@ -456,6 +456,45 @@ h3 {
     margin-top: 0.75rem;
 }
 
+/* Collapsible */
+.collapsible {
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.collapsible.collapsed {
+    max-height: 0;
+}
+
+.collapsible.expanded {
+    max-height: 5000px;
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    color: #2563eb;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.toggle-btn:hover {
+    color: #1d4ed8;
+}
+
+.toggle-icon {
+    transition: transform 0.2s;
+    display: inline-block;
+}
+
+.toggle-icon.rotated {
+    transform: rotate(180deg);
+}
+
 /* File inputs */
 .preview-container {
     margin-top: 0.5rem;

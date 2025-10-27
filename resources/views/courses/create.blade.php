@@ -154,7 +154,11 @@ function addModule() {
         <div class="module-item" data-module-index="${moduleIndex}">
             <div style="display: flex; align-items: start; justify-content: space-between; margin-bottom: 1rem;">
                 <div style="flex: 1;">
-                    <label for="module_${moduleIndex}_title" class="form-label">
+                    <button type="button" class="toggle-btn module-toggle-btn">
+                        <span class="toggle-icon">▼</span>
+                        <span>Module ${moduleIndex + 1}</span>
+                    </button>
+                    <label for="module_${moduleIndex}_title" class="form-label" style="display: block; margin-top: 0.5rem;">
                         Module Title <span class="text-red">*</span>
                     </label>
                     <input
@@ -175,7 +179,7 @@ function addModule() {
                 </button>
             </div>
 
-            <div>
+            <div class="module-content collapsible expanded">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
                     <h3>Contents</h3>
                     <button
@@ -197,12 +201,29 @@ function addModule() {
     moduleDiv.innerHTML = moduleHtml.trim();
     const moduleElement = moduleDiv.firstChild;
     modulesList.appendChild(moduleElement);
-
+    
     // Add remove module button listener
     moduleElement.querySelector('.remove-module-btn').addEventListener('click', function() {
         moduleElement.remove();
     });
-
+    
+    // Add toggle module button listener
+    const toggleBtn = moduleElement.querySelector('.module-toggle-btn');
+    const moduleContent = moduleElement.querySelector('.module-content');
+    const toggleIcon = toggleBtn.querySelector('.toggle-icon');
+    
+    toggleBtn.addEventListener('click', function() {
+        if (moduleContent.classList.contains('expanded')) {
+            moduleContent.classList.remove('expanded');
+            moduleContent.classList.add('collapsed');
+            toggleIcon.classList.add('rotated');
+        } else {
+            moduleContent.classList.remove('collapsed');
+            moduleContent.classList.add('expanded');
+            toggleIcon.classList.remove('rotated');
+        }
+    });
+    
     // Add content button listener
     moduleElement.querySelector('.add-content-btn').addEventListener('click', function() {
         addContent(moduleIndex, moduleElement.querySelector('.contents-list'));
@@ -214,34 +235,48 @@ function addContent(moduleIndex, contentsContainer) {
 
     const contentHtml = `
         <div class="content-item" data-content-index="${contentIndex}">
-            <div class="form-grid form-grid-2">
-                <div class="form-group" style="margin-bottom: 0;">
-                    <label class="form-label">
-                        Content Type <span class="text-red">*</span>
-                    </label>
-                    <select
-                        name="modules[${moduleIndex}][contents][${contentIndex}][type]"
-                        required
-                        class="content-type form-select"
-                    >
-                        <option value="text">Text</option>
-                        <option value="image">Image</option>
-                        <option value="video">Video</option>
-                        <option value="link">Link</option>
-                    </select>
-                </div>
-                <div class="form-group" style="margin-bottom: 0;">
-                    <label class="form-label">Title</label>
-                    <input
-                        type="text"
-                        name="modules[${moduleIndex}][contents][${contentIndex}][title]"
-                        class="form-input"
-                        placeholder="Enter content title"
-                    >
-                </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                <button type="button" class="toggle-btn content-toggle-btn">
+                    <span class="toggle-icon">▼</span>
+                    <span>Content ${contentIndex + 1}</span>
+                </button>
+                <button
+                    type="button"
+                    class="btn btn-danger btn-sm remove-content-btn"
+                >
+                    Remove Content
+                </button>
             </div>
+            
+            <div class="content-body collapsible expanded">
+                <div class="form-grid form-grid-2">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label">
+                            Content Type <span class="text-red">*</span>
+                        </label>
+                        <select
+                            name="modules[${moduleIndex}][contents][${contentIndex}][type]"
+                            required
+                            class="content-type form-select"
+                        >
+                            <option value="text">Text</option>
+                            <option value="image">Image</option>
+                            <option value="video">Video</option>
+                            <option value="link">Link</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label">Title</label>
+                        <input
+                            type="text"
+                            name="modules[${moduleIndex}][contents][${contentIndex}][title]"
+                            class="form-input"
+                            placeholder="Enter content title"
+                        >
+                    </div>
+                </div>
 
-            <div class="text-content content-fields" style="display: none;">
+                <div class="text-content content-fields" style="display: none;">
                 <label class="form-label">Content</label>
                 <textarea
                     name="modules[${moduleIndex}][contents][${contentIndex}][content]"
@@ -269,13 +304,7 @@ function addContent(moduleIndex, contentsContainer) {
                 >
             </div>
 
-            <div style="margin-top: 0.75rem; display: flex; justify-content: flex-end;">
-                <button
-                    type="button"
-                    class="btn btn-danger btn-sm remove-content-btn"
-                >
-                    Remove Content
-                </button>
+            </div>
             </div>
         </div>
     `;
@@ -284,21 +313,38 @@ function addContent(moduleIndex, contentsContainer) {
     contentDiv.innerHTML = contentHtml.trim();
     const contentElement = contentDiv.firstChild;
     contentsContainer.appendChild(contentElement);
-
+    
     // Add remove content button listener
     contentElement.querySelector('.remove-content-btn').addEventListener('click', function() {
         contentElement.remove();
     });
-
+    
+    // Add toggle content button listener
+    const toggleContentBtn = contentElement.querySelector('.content-toggle-btn');
+    const contentBody = contentElement.querySelector('.content-body');
+    const toggleContentIcon = toggleContentBtn.querySelector('.toggle-icon');
+    
+    toggleContentBtn.addEventListener('click', function() {
+        if (contentBody.classList.contains('expanded')) {
+            contentBody.classList.remove('expanded');
+            contentBody.classList.add('collapsed');
+            toggleContentIcon.classList.add('rotated');
+        } else {
+            contentBody.classList.remove('collapsed');
+            contentBody.classList.add('expanded');
+            toggleContentIcon.classList.remove('rotated');
+        }
+    });
+    
     // Add content type change listener
     const contentTypeSelect = contentElement.querySelector('.content-type');
     contentTypeSelect.addEventListener('change', function() {
         updateContentFields(contentElement, this.value);
     });
-
+    
     // Set accept attribute for file input
     setFileAccept(contentElement);
-
+    
     updateContentFields(contentElement, contentTypeSelect.value);
 }
 
