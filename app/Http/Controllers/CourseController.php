@@ -38,7 +38,7 @@ final class CourseController extends Controller
     public function edit(Course $course): View
     {
         $course->load(['modules.contents']);
-        
+
         return view('courses.edit', compact('course'));
     }
 
