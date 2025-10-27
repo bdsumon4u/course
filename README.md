@@ -139,7 +139,7 @@ contents
 ```
 
 ### File Organization
-- Backend validation: `app/Http/Requests/StoreCourseRequest.php`
+- Backend validation: `app/Http/Requests/StoreCourseRequest.php` and `UpdateCourseRequest.php`
 - Business logic: `app/Services/CourseService.php`
 - Controllers: `app/Http/Controllers/CourseController.php`
 - Views: `resources/views/courses/`
