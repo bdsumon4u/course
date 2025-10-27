@@ -109,21 +109,23 @@
 <script>
 let moduleCounter = 0;
 
-// Load existing course data
-const existingModules = @json($course->modules->mapWithKeys(fn($module) => [
-    $module->id => $module->contents->map(fn($content) => [
-        'type' => $content->type,
-        'title' => $content->title,
-        'content' => $content->content,
-        'url' => $content->url,
-    ])
-]));
+// Escape HTML special characters
+function escapeHtml(text) {
+    const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    };
+    return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+}
 
 // Initialize
 document.addEventListener('DOMContentLoaded', function() {
     // Load existing modules
     @foreach($course->modules as $module)
-        addModuleWithData({{ $loop->index }}, '{{ $module->title }}', @json($module->contents));
+        addModuleWithData({{ $loop->index }}, @json($module->title), @json($module->contents));
     @endforeach
     
     // If no modules exist, add one empty module
