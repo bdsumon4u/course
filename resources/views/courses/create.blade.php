@@ -5,7 +5,12 @@
 @section('content')
 <div id="course-form" class="space-y-6">
     <div class="flex items-center justify-between">
-        <h1 class="text-3xl font-bold text-gray-900">Create a Course</h1>
+        <div>
+            <a href="{{ route('courses.index') }}" class="text-blue-600 hover:text-blue-800 text-sm mb-2 inline-block">
+                ← Back to Courses
+            </a>
+            <h1 class="text-3xl font-bold text-gray-900">Create a Course</h1>
+        </div>
     </div>
 
     <form id="courseCreationForm" action="{{ route('courses.store') }}" method="POST" enctype="multipart/form-data">
