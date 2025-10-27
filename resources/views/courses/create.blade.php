@@ -201,17 +201,17 @@ function addModule() {
     moduleDiv.innerHTML = moduleHtml.trim();
     const moduleElement = moduleDiv.firstChild;
     modulesList.appendChild(moduleElement);
-    
+
     // Add remove module button listener
     moduleElement.querySelector('.remove-module-btn').addEventListener('click', function() {
         moduleElement.remove();
     });
-    
+
     // Add toggle module button listener
     const toggleBtn = moduleElement.querySelector('.module-toggle-btn');
     const moduleContent = moduleElement.querySelector('.module-content');
     const toggleIcon = toggleBtn.querySelector('.toggle-icon');
-    
+
     toggleBtn.addEventListener('click', function() {
         if (moduleContent.classList.contains('expanded')) {
             moduleContent.classList.remove('expanded');
@@ -223,7 +223,7 @@ function addModule() {
             toggleIcon.classList.remove('rotated');
         }
     });
-    
+
     // Add content button listener
     moduleElement.querySelector('.add-content-btn').addEventListener('click', function() {
         addContent(moduleIndex, moduleElement.querySelector('.contents-list'));
@@ -247,7 +247,7 @@ function addContent(moduleIndex, contentsContainer) {
                     Remove Content
                 </button>
             </div>
-            
+
             <div class="content-body collapsible expanded">
                 <div class="form-grid form-grid-2">
                     <div class="form-group" style="margin-bottom: 0;">
@@ -313,17 +313,17 @@ function addContent(moduleIndex, contentsContainer) {
     contentDiv.innerHTML = contentHtml.trim();
     const contentElement = contentDiv.firstChild;
     contentsContainer.appendChild(contentElement);
-    
+
     // Add remove content button listener
     contentElement.querySelector('.remove-content-btn').addEventListener('click', function() {
         contentElement.remove();
     });
-    
+
     // Add toggle content button listener
     const toggleContentBtn = contentElement.querySelector('.content-toggle-btn');
     const contentBody = contentElement.querySelector('.content-body');
     const toggleContentIcon = toggleContentBtn.querySelector('.toggle-icon');
-    
+
     toggleContentBtn.addEventListener('click', function() {
         if (contentBody.classList.contains('expanded')) {
             contentBody.classList.remove('expanded');
@@ -335,16 +335,16 @@ function addContent(moduleIndex, contentsContainer) {
             toggleContentIcon.classList.remove('rotated');
         }
     });
-    
+
     // Add content type change listener
     const contentTypeSelect = contentElement.querySelector('.content-type');
     contentTypeSelect.addEventListener('change', function() {
         updateContentFields(contentElement, this.value);
     });
-    
+
     // Set accept attribute for file input
     setFileAccept(contentElement);
-    
+
     updateContentFields(contentElement, contentTypeSelect.value);
 }
 

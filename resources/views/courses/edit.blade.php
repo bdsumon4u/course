@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', function() {
     @foreach($course->modules as $module)
         addModuleWithData({{ $loop->index }}, @json($module->title), @json($module->contents));
     @endforeach
-    
+
     // If no modules exist, add one empty module
     if ({{ $course->modules->count() }} === 0) {
         addModule();
@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('imagePreview').classList.remove('hidden');
     document.getElementById('imagePlayer').src = '{{ asset("storage/{$course->feature_image_path}") }}';
     @endif
-    
+
     document.getElementById('feature_image').addEventListener('change', function(event) {
         const file = event.target.files[0];
         if (file) {
@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', function() {
             imagePreview.classList.remove('hidden');
         }
     });
-    
+
     @if($course->feature_video_path)
     document.getElementById('videoPreview').classList.remove('hidden');
     document.getElementById('videoPlayer').src = '{{ asset("storage/{$course->feature_video_path}") }}';
@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function addModuleWithData(moduleIndex, moduleTitle, contents) {
     const modulesList = document.getElementById('modulesList');
     moduleCounter = Math.max(moduleCounter, moduleIndex + 1);
-    
+
     const moduleHtml = `
         <div class="module-item" data-module-index="${moduleIndex}">
             <div style="display: flex; align-items: start; justify-content: space-between; margin-bottom: 1rem;">
@@ -227,22 +227,22 @@ function addModuleWithData(moduleIndex, moduleTitle, contents) {
             </div>
         </div>
     `;
-    
+
     const moduleDiv = document.createElement('div');
     moduleDiv.innerHTML = moduleHtml.trim();
     const moduleElement = moduleDiv.firstChild;
     modulesList.appendChild(moduleElement);
-    
+
     // Add remove module button listener
     moduleElement.querySelector('.remove-module-btn').addEventListener('click', function() {
         moduleElement.remove();
     });
-    
+
     // Add toggle module button listener
     const toggleBtn = moduleElement.querySelector('.module-toggle-btn');
     const moduleContent = moduleElement.querySelector('.module-content');
     const toggleIcon = toggleBtn.querySelector('.toggle-icon');
-    
+
     toggleBtn.addEventListener('click', function() {
         if (moduleContent.classList.contains('expanded')) {
             moduleContent.classList.remove('expanded');
@@ -254,12 +254,12 @@ function addModuleWithData(moduleIndex, moduleTitle, contents) {
             toggleIcon.classList.remove('rotated');
         }
     });
-    
+
     // Add content button listener
     moduleElement.querySelector('.add-content-btn').addEventListener('click', function() {
         addContent(moduleIndex, moduleElement.querySelector('.contents-list'));
     });
-    
+
     // Add existing contents
     contents.forEach((content, contentIndex) => {
         addContentWithData(moduleIndex, contentIndex, content, moduleElement.querySelector('.contents-list'));
@@ -326,12 +326,12 @@ function addModule() {
     moduleElement.querySelector('.remove-module-btn').addEventListener('click', function() {
         moduleElement.remove();
     });
-    
+
     // Add toggle module button listener
     const toggleBtn = moduleElement.querySelector('.module-toggle-btn');
     const moduleContent = moduleElement.querySelector('.module-content');
     const toggleIcon = toggleBtn.querySelector('.toggle-icon');
-    
+
     toggleBtn.addEventListener('click', function() {
         if (moduleContent.classList.contains('expanded')) {
             moduleContent.classList.remove('expanded');
@@ -343,7 +343,7 @@ function addModule() {
             toggleIcon.classList.remove('rotated');
         }
     });
-    
+
     // Add content button listener
     moduleElement.querySelector('.add-content-btn').addEventListener('click', function() {
         addContent(moduleIndex, moduleElement.querySelector('.contents-list'));
@@ -367,7 +367,7 @@ function addContent(moduleIndex, contentsContainer, specificContentIndex = null)
                     Remove Content
                 </button>
             </div>
-            
+
             <div class="content-body collapsible expanded">
                 <div class="form-grid form-grid-2">
                     <div class="form-group" style="margin-bottom: 0;">
@@ -434,17 +434,17 @@ function addContent(moduleIndex, contentsContainer, specificContentIndex = null)
     contentDiv.innerHTML = contentHtml.trim();
     const contentElement = contentDiv.firstChild;
     contentsContainer.appendChild(contentElement);
-    
+
     // Add remove content button listener
     contentElement.querySelector('.remove-content-btn').addEventListener('click', function() {
         contentElement.remove();
     });
-    
+
     // Add toggle content button listener
     const toggleContentBtn = contentElement.querySelector('.content-toggle-btn');
     const contentBody = contentElement.querySelector('.content-body');
     const toggleContentIcon = toggleContentBtn.querySelector('.toggle-icon');
-    
+
     toggleContentBtn.addEventListener('click', function() {
         if (contentBody.classList.contains('expanded')) {
             contentBody.classList.remove('expanded');
@@ -456,16 +456,16 @@ function addContent(moduleIndex, contentsContainer, specificContentIndex = null)
             toggleContentIcon.classList.remove('rotated');
         }
     });
-    
+
     // Add content type change listener
     const contentTypeSelect = contentElement.querySelector('.content-type');
     contentTypeSelect.addEventListener('change', function() {
         updateContentFields(contentElement, this.value);
     });
-    
+
     // Set accept attribute for file input
     setFileAccept(contentElement);
-    
+
     updateContentFields(contentElement, contentTypeSelect.value);
 }
 
@@ -473,7 +473,7 @@ function addContentWithData(moduleIndex, contentIndex, contentData, contentsCont
     const title = escapeHtml(contentData.title || '');
     const content = escapeHtml(contentData.content || '');
     const url = escapeHtml(contentData.url || '');
-    
+
     const contentHtml = `
         <div class="content-item" data-content-index="${contentIndex}">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
@@ -488,7 +488,7 @@ function addContentWithData(moduleIndex, contentIndex, contentData, contentsCont
                     Remove Content
                 </button>
             </div>
-            
+
             <div class="content-body collapsible expanded">
                 <div class="form-grid form-grid-2">
                     <div class="form-group" style="margin-bottom: 0;">
@@ -550,22 +550,22 @@ function addContentWithData(moduleIndex, contentIndex, contentData, contentsCont
             </div>
         </div>
     `;
-    
+
     const contentDiv = document.createElement('div');
     contentDiv.innerHTML = contentHtml.trim();
     const contentElement = contentDiv.firstChild;
     contentsContainer.appendChild(contentElement);
-    
+
     // Add remove content button listener
     contentElement.querySelector('.remove-content-btn').addEventListener('click', function() {
         contentElement.remove();
     });
-    
+
     // Add toggle content button listener
     const toggleContentBtn = contentElement.querySelector('.content-toggle-btn');
     const contentBody = contentElement.querySelector('.content-body');
     const toggleContentIcon = toggleContentBtn.querySelector('.toggle-icon');
-    
+
     toggleContentBtn.addEventListener('click', function() {
         if (contentBody.classList.contains('expanded')) {
             contentBody.classList.remove('expanded');
@@ -577,16 +577,16 @@ function addContentWithData(moduleIndex, contentIndex, contentData, contentsCont
             toggleContentIcon.classList.remove('rotated');
         }
     });
-    
+
     // Add content type change listener
     const contentTypeSelect = contentElement.querySelector('.content-type');
     contentTypeSelect.addEventListener('change', function() {
         updateContentFields(contentElement, this.value);
     });
-    
+
     // Set accept attribute for file input
     setFileAccept(contentElement);
-    
+
     return contentElement;
 }
 
